@@ -1,3 +1,5 @@
+<img align="right" width="76" height="76" alt="" src="https://raw.githubusercontent.com/tasc-run/workspace/main/design-system/identity/link.svg">
+
 # Tasc / Link
 
 Companion applications for Tasc, starting with a local inventory and sync preview.
