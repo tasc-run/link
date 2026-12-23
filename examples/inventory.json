@@ -1,0 +1,7 @@
+[
+  { "id": "calendar", "base": "c1", "revision": "c1" },
+  { "id": "notes", "base": "n1", "revision": "n2" },
+  { "id": "reading", "base": "r1", "revision": "r3" },
+  { "id": "tasks", "base": "t1", "revision": "t2" },
+  { "id": "weather", "base": "w1", "revision": "w1" }
+]

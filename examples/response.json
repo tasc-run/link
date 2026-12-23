@@ -1,0 +1,10 @@
+{
+  "protocol": "tasc.sync-preview/0",
+  "items": [
+    { "id": "calendar", "action": "pull" },
+    { "id": "notes", "action": "push" },
+    { "id": "reading", "action": "conflict" },
+    { "id": "tasks", "action": "unchanged" },
+    { "id": "weather", "action": "unknown" }
+  ]
+}
