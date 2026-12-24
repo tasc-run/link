@@ -7,7 +7,7 @@ apps, pairing and network transport are planned. No hardware is required or test
 
 ## Run locally
 
-Use Node.js 22 or later from the repository root. No installation is needed.
+Use Node.js 22.23.4 or later from the repository root. No installation is needed.
 
 ```sh
 node --test

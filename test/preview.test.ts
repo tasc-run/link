@@ -1,15 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { request, preview } from '../src/preview.mjs';
-
-const fixture = name => JSON.parse(readFileSync(new URL('../examples/' + name + '.json', import.meta.url)));
-const inventory = fixture('inventory');
-const response = fixture('response');
+import { request, preview } from '../src/preview.ts';
+import inventory from '../examples/inventory.json' with { type: 'json' };
+import response from '../examples/response.json' with { type: 'json' };
+import expected from '../examples/request.json' with { type: 'json' };
 
 test('exports only the agreed metadata, in inventory order', () => {
   const local = inventory.map(item => ({ ...item, content: 'local only' }));
-  assert.deepEqual(request(local), fixture('request'));
+  assert.deepEqual(request(local), expected);
   assert.deepEqual(preview(local, response), response.items);
 });
 

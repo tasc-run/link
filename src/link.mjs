@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { request, preview } from './preview.mjs';
+import { request, preview } from './preview.ts';
 
 const [command, file] = process.argv.slice(2);
 try {

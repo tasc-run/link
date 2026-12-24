@@ -14,7 +14,7 @@ A command-line experiment previews changes from fixtures. Device transport and n
 
 ## Development
 
-Use Node.js 22 or later. No package installation is required.
+Use Node.js 22.23.4 or later. No package installation is required.
 
 ```sh
 node --test

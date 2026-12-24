@@ -1,0 +1,6 @@
+{
+  "name": "tasc-link",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.23.4" }
+}
