@@ -31,4 +31,11 @@ See the [development guide](docs/index.md) for examples and limitations.
 
 ## License
 
-No license has been selected for this repository yet. No separate permission for data or artwork is implied. Third-party tools retain their own licenses.
+Original Link code, tests, example JSON fixtures and code snippets in
+documentation are under [Apache 2.0](LICENSE).
+
+Original documentation and specifications are under [CC BY 4.0](LICENSES/CC-BY-4.0.txt).
+
+The Tasc name, logos, illustrations and other visual assets are reserved under
+the [brand policy](https://github.com/tasc-run/.github/blob/main/BRAND.md).
+Third-party material, including fonts and dependencies, retains its own terms.
