@@ -2,7 +2,7 @@
 
 # Tasc / Link
 
-Companion applications for Tasc, starting with a local inventory and sync preview.
+Link previews synchronization between a local inventory and a sample [Gateway](https://gateway.tasc.run/) inventory.
 
 [Project page](https://link.tasc.run/) · [Documentation](docs/index.md) · [Roadmap](https://github.com/orgs/tasc-run/projects/1) · [Discussions](https://github.com/tasc-run/.github/discussions) · [Contributing](https://github.com/tasc-run/.github/blob/main/CONTRIBUTING.md)
 
@@ -10,7 +10,7 @@ Companion applications for Tasc, starting with a local inventory and sync previe
 
 **Early development — establishing the foundations.**
 
-A command-line experiment previews changes from fixtures. Device transport and native companion apps are planned.
+The command-line experiment lists proposed changes without copying records. Device pairing, transport and native companion apps are [planned](https://github.com/tasc-run/specs/blob/main/docs/roadmap.md#milestones).
 
 ## Development
 

@@ -5,6 +5,10 @@
 order and actions of its response. It never applies a change. Native companion
 apps, pairing and network transport are planned. No hardware is required or tested.
 
+To move a note or an agenda between simulated devices, try the
+[virtual cartridge lab](https://sim.tasc.run/core/#cartridge-lab).
+That experiment uses a shared cartridge image and runs independently of Link.
+
 ## Run locally
 
 Use Node.js 22.23.4 or later from the repository root. No installation is needed.
