@@ -2,7 +2,7 @@
 
 # Tasc / Link
 
-Link previews synchronization between a local inventory and a sample [Gateway](https://gateway.tasc.run/) inventory.
+Link simulates two nearby phones for a local Tasc device in QEMU. It also previews synchronization between a local inventory and a sample [Gateway](https://gateway.tasc.run/) inventory.
 
 [Project page](https://link.tasc.run/) · [Documentation](docs/index.md) · [Roadmap](https://github.com/orgs/tasc-run/projects/1) · [Discussions](https://github.com/tasc-run/.github/discussions) · [Contributing](https://github.com/tasc-run/.github/blob/main/CONTRIBUTING.md)
 
@@ -10,7 +10,7 @@ Link previews synchronization between a local inventory and a sample [Gateway](h
 
 **Early development — establishing the foundations.**
 
-The command-line experiment lists proposed changes without copying records. Device pairing, transport and native companion apps are [planned](https://github.com/tasc-run/specs/blob/main/docs/roadmap.md#milestones).
+The [nearby experiment](docs/index.md#find-a-simulated-device) covers pairing, scanning, ringing and a separation alert without real Bluetooth or location access. The inventory preview lists proposed changes without copying records. Physical pairing, wireless transport and native companion apps are [planned](https://github.com/tasc-run/specs/blob/main/docs/roadmap.md#milestones).
 
 ## Development
 
@@ -21,7 +21,7 @@ node --test
 node src/link.mjs request examples/inventory.json
 ```
 
-See the [development guide](docs/index.md) for examples and limitations.
+To try Link with the ordinary local [QEMU monitor](http://127.0.0.1:4178/), choose **Settings → Find my device → Pair** on the simulated device. Run `node src/link.mjs nearby 1 request`, approve Phone 1 on the device and run `node src/link.mjs nearby 1 scan`. See the [development guide](docs/index.md) for the full sequence and limitations.
 
 ## Across Tasc
 
