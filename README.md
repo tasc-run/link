@@ -2,7 +2,7 @@
 
 # Tasc / Link
 
-Link simulates two nearby phones for a local Tasc device in QEMU. It also previews synchronization between a local inventory and a sample [Gateway](https://gateway.tasc.run/) inventory.
+Link helps a simulated owner find a Tasc device. It also previews synchronization between a local inventory and a sample [Gateway](https://gateway.tasc.run/) inventory.
 
 [Project page](https://link.tasc.run/) · [Documentation](docs/index.md) · [Roadmap](https://github.com/orgs/tasc-run/projects/1) · [Discussions](https://github.com/tasc-run/.github/discussions) · [Contributing](https://github.com/tasc-run/.github/blob/main/CONTRIBUTING.md)
 
@@ -10,7 +10,7 @@ Link simulates two nearby phones for a local Tasc device in QEMU. It also previe
 
 **Early development — establishing the foundations.**
 
-The [nearby experiment](docs/index.md#find-a-simulated-device) covers pairing, scanning, ringing and a separation alert without real Bluetooth or location access. The inventory preview lists proposed changes without copying records. Physical pairing, wireless transport and native companion apps are [planned](https://github.com/tasc-run/specs/blob/main/docs/roadmap.md#milestones).
+[Tasc Find](docs/index.md#tasc-find) opens encrypted reports from a virtual mesh. A device fix and a witness's approximate location have distinct labels. The [nearby experiment](docs/index.md#find-a-simulated-device) covers pairing, scanning, ringing and a separation alert with two virtual phones. The inventory preview lists proposed changes without copying records. Physical pairing, wireless transport and native companion apps are [planned](https://github.com/tasc-run/specs/blob/main/docs/roadmap.md#milestones).
 
 ## Development
 

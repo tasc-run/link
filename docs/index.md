@@ -1,14 +1,57 @@
-# Link · Nearby simulation and offline sync preview
+# Link · Tasc Find, nearby simulation and offline sync preview
 
-**Experimental.** Use Link to test device recovery on a local QEMU instance
-or compare two sample inventories. Both workflows run without a physical phone.
-Real Bluetooth pairing and native companion apps remain planned.
+**Experimental.** Try device recovery with fictional positions, control two
+virtual phones in local QEMU or compare two sample inventories. Real Bluetooth
+pairing, LoRa delivery and native companion apps remain planned.
 
 [Try two virtual phones in the browser](https://sim.tasc.run/core/?app=finder) or follow the [device walkthrough](https://github.com/tasc-run/core/blob/main/docs/nearby.md).
 
 To move a note or an agenda between simulated devices, try the
 [virtual cartridge lab](https://sim.tasc.run/core/#cartridge-lab).
 That experiment uses a shared cartridge image and runs independently of Link.
+
+## Tasc Find
+
+Open [Find my device](https://sim.tasc.run/core/?app=finder), choose **Pair**
+and press **Request** under Tasc Link · Nearby. On the device, check the phone
+number, choose **Allow** and press **Enable LoRa** to open the Tasc Find simulation.
+
+The [owner module](../src/find.ts) runs in the browser and the local QEMU
+test harness. Use only simulated positions. No keys or reports are written
+to disk by this module. It needs a secure browser context or a local Node.js
+runtime with Web Crypto. Run `node --test test/find.test.ts` from Link.
+
+Each recovery attempt gets a random 16-byte identifier, a fresh device key
+and a one-time public key for witnesses. Only the device role receives the
+function that seals a device fix. A public beacon carries only the identifier
+and public key. The owner accepts the first valid report for that identifier.
+
+| Report | How to read it | Size before transport framing |
+| --- | --- | --- |
+| Device | The simulated device supplied its own fix. | 60 bytes |
+| Witness | A direct receiver reported its **own** location. Its accuracy describes that receiver. The distance to the missing device is unknown. | 125 bytes |
+
+Anyone with the public beacon can submit a witness report. The witness can
+be mistaken or dishonest. A valid envelope cannot establish physical proximity.
+Relays can see the rotating identifier, report type, length and transmission
+timing. The simulated coordinates, accuracy and observation time are encrypted.
+
+### Packet and session limits
+
+The header contains the identifier, version 1, report type (1 for device or 2
+for witness), a 12-byte nonce and, for witnesses, a 65-byte ephemeral public
+key. AES-256-GCM authenticates the header and protects the 14-byte payload with
+a 16-byte tag. The payload holds seconds, latitude and longitude in units of
+0.00001 degrees and accuracy in metres. Integer fields are big-endian.
+The witness path uses P-256 ECDH and HKDF-SHA-256 with the identifier as salt
+and `tasc-find-witness-v1` as context. The simulation transfers lowercase hex.
+
+An owner keeps up to 32 tickets in memory. Reports expire 900 seconds after
+the ticket was issued, including time spent waiting for delivery. Future or
+pre-issue observations, malformed packets, duplicates and reports for a
+different owner are refused. Reset retires all pending tickets, including
+deliveries in progress. This experiment models disposable credentials. Real
+ownership, provisioning and independent security review are still required.
 
 ## Find a simulated device
 
@@ -45,7 +88,7 @@ to clear the pairing. Pairing is temporary and ends on reboot. Guests and
 sleeping devices cannot enroll a phone.
 
 Phone numbers 1 and 2 are test roles anyone running the CLI can select.
-They provide no authentication. Link sends one command to the ordinary
+They provide no authentication. The Nearby CLI sends one command to the ordinary
 loopback monitor on port 4178. It never opens the protected monitor, reads a
 location, contacts a finding network or follows a redirect. An unavailable
 action, invalid response or connection failure exits with status 1. After a
